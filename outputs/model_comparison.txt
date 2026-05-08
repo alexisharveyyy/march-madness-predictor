@@ -1,0 +1,8 @@
+=== Model Comparison ===
+Model                     | Accuracy | Log Loss |      AUC
+------------------------------------------------------------
+Logistic Regression       |   0.7796 |   0.4488 |   0.8701
+Random Forest             |   0.7754 |   0.4531 |   0.8680
+XGBoost                   |   0.7660 |   0.5011 |   0.8534
+
+Best model: XGBoost (tuned)

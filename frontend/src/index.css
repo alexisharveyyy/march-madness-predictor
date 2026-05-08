@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-darker text-white;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .stat-card {
+    @apply bg-dark/80 rounded-xl p-4 border border-white/10 backdrop-blur-sm;
+  }
+
+  .btn-primary {
+    @apply bg-primary hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-xl
+           transition-all duration-200 transform hover:scale-105 active:scale-95
+           shadow-lg shadow-primary/25;
+  }
+
+  .btn-swap {
+    @apply bg-white/10 hover:bg-white/20 text-white p-2 rounded-full
+           transition-all duration-200 transform hover:scale-110;
+  }
+
+  .team-panel {
+    @apply bg-dark rounded-2xl p-6 border border-white/10 flex-1 min-w-0;
+  }
+
+  .prob-bar {
+    @apply h-10 rounded-full overflow-hidden flex;
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .search-input {
+    @apply w-full bg-darker border border-white/20 rounded-xl px-4 py-3 text-white
+           placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1
+           focus:ring-primary transition-colors;
+  }
+
+  .dropdown-item {
+    @apply px-4 py-2 hover:bg-primary/20 cursor-pointer transition-colors text-sm;
+  }
+
+  .dropdown-item.active {
+    @apply bg-primary/30;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(249, 115, 22, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(249, 115, 22, 0.6);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
